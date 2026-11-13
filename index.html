@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;1,800&display=swap">
 <style>
-:root{color-scheme:light only;--bg:#faf3e3;--card:#fffaf0;--ink:#3a2a1c;--mute:#7a6652;--sea:#1f6f78;--sea2:#e0efed;--chili:#c4452d;--line:#e6d7b8;--on:#fff;
+:root{color-scheme:light only;--bg:#faf3e3;--card:#fffaf0;--ink:#3a2a1c;--mute:#7a6652;--sea:#1f6f78;--sea2:#e0efed;--chili:#c4452d;--go:#2e7d4f;--go2:#e3f1e7;--line:#e6d7b8;--on:#fff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -27,12 +27,18 @@ header h1 em{color:var(--chili)}
 .lead{font-size:17px;color:var(--mute);margin:0 0 16px;max-width:440px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .pills span{background:var(--card);color:var(--sea);border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:500}
-.collage{position:relative;height:min(380px,92vw)}
-.ph{position:absolute;background:var(--card);padding:7px;border-radius:22px;box-shadow:0 10px 30px rgba(60,35,10,.25);aspect-ratio:1}
-.ph svg{width:100%;height:auto;display:block;border-radius:16px}
-.p1{left:0;top:9%;width:57%;transform:rotate(-4deg)}
-.p2{right:0;top:0;width:47%;transform:rotate(3deg);z-index:2}
-.p3{right:6%;bottom:0;width:42%;transform:rotate(-2deg);z-index:3}
+.hpic{position:relative;margin:0}
+.hmain{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 14px 36px rgba(60,35,10,.28);aspect-ratio:1/1}
+.hmain img{width:100%;height:100%;object-fit:cover;display:block}
+.hjar{position:absolute;left:-14px;bottom:-22px;width:38%;background:var(--card);padding:6px;border-radius:18px;box-shadow:0 10px 26px rgba(60,35,10,.3);transform:rotate(-4deg)}
+.hjar img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:13px}
+@media(max-width:720px){
+  .hero-in{padding-top:16px;gap:46px}
+  .hpic{order:-1;margin:0 4px}
+  .hmain{aspect-ratio:4/3}
+  .hjar{left:-4px;bottom:-26px;width:34%}
+  header h1{font-size:clamp(36px,10vw,48px);line-height:1.12;margin-top:6px}
+}
 .cta2{display:inline-block;margin:10px 0 0 8px;background:var(--card);color:var(--sea);border:1px solid var(--line);border-radius:40px;padding:15px 26px;font:700 18px "Be Vietnam Pro",sans-serif;text-decoration:none}
 .badge{display:inline-block;color:var(--chili);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 h2{font-family:"Playfair Display",Georgia,serif;font-size:28px;margin:34px 0 6px}
@@ -57,10 +63,10 @@ h2{font-family:"Playfair Display",Georgia,serif;font-size:28px;margin:34px 0 6px
 .qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--sea);background:transparent;color:var(--sea);font-size:20px;cursor:pointer}
 .qty b{min-width:24px;text-align:center;font-size:18px}
 .soon{align-self:flex-start;background:var(--card);color:var(--sea);border:1px solid var(--sea);border-radius:20px;padding:8px 14px;font-size:14px;font-weight:600}
-.btn{background:var(--chili);color:var(--on);border:0;border-radius:14px;padding:18px 20px;font:700 19px "Be Vietnam Pro",sans-serif;cursor:pointer;width:100%}
+.btn{background:var(--go);color:var(--on);border:0;border-radius:14px;padding:18px 20px;font:700 19px "Be Vietnam Pro",sans-serif;cursor:pointer;width:100%}
 html{scroll-behavior:smooth}
 body{padding-bottom:72px}
-.cta{display:inline-block;margin-top:18px;background:var(--chili);color:var(--on);border:0;border-radius:40px;padding:16px 38px;font:700 20px "Be Vietnam Pro",sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.cta{display:inline-block;margin-top:18px;background:var(--go);color:var(--on);border:0;border-radius:40px;padding:16px 38px;font:700 20px "Be Vietnam Pro",sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28)}
 .btn.alt{background:var(--sea)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -69,6 +75,9 @@ input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);
 .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
 .total{font-weight:700;font-size:18px;color:var(--chili);border:0}
 .note{font-size:13px;color:var(--mute)}
+.calm{list-style:none;margin:12px 0 0;padding:12px 14px;background:var(--go2);border-radius:12px;font-size:14px;color:var(--ink)}
+.calm li{padding:3px 0 3px 26px;position:relative}
+.calm li::before{content:"✓";position:absolute;left:4px;top:3px;color:var(--go);font-weight:700}
 .msg{margin-top:10px;font-size:14px;color:var(--sea);font-weight:500}
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:6px}
 .trust div{background:var(--sea2);border-radius:12px;padding:12px 14px;font-size:14px}
@@ -104,7 +113,7 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
 .wm b{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:800;font-size:24px;color:var(--sea)}
 .top a.l{color:var(--mute);text-decoration:none;font-weight:500}
 .top a.l:hover{color:var(--sea)}
-.top a.btn2{background:var(--chili);color:var(--on);text-decoration:none;font-weight:700;border-radius:40px;padding:11px 22px}
+.top a.btn2{background:var(--go);color:var(--on);text-decoration:none;font-weight:700;border-radius:40px;padding:11px 22px}
 @media(max-width:560px){.top a.l{display:none}}
 #cb{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:8px;background:var(--sea);color:var(--on);border:0;border-radius:40px;padding:8px 18px 8px 8px;font:700 15px "Be Vietnam Pro",sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 #cb[hidden]{display:none}
@@ -145,6 +154,20 @@ input.bad,textarea.bad{border-color:var(--chili)}
 .okc a.btn{display:block;text-decoration:none;text-align:center;margin-bottom:8px}
 .ghost{width:100%;background:transparent;border:1px solid var(--line);color:var(--sea);border-radius:14px;padding:13px;font:700 16px "Be Vietnam Pro",sans-serif;cursor:pointer;margin-bottom:8px}
 .oknote{font-size:13px;color:var(--sea);font-weight:500;min-height:18px}
+/* Chuyển động nhẹ: ảnh đầu trang hiện dần, thẻ món trồi lên khi lướt tới, số lượng nảy khi bấm +/− */
+@media (prefers-reduced-motion:no-preference){
+  .hmain img{animation:hzoom 1.6s ease-out both}
+  .hjar{animation:hin .9s .35s ease-out both}
+  @keyframes hzoom{from{transform:scale(1.08);opacity:0}to{transform:none;opacity:1}}
+  @keyframes hin{from{transform:translateY(18px) rotate(-4deg);opacity:0}to{transform:rotate(-4deg);opacity:1}}
+  .card.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease-out,transform .6s ease-out}
+  .card.rv.in{opacity:1;transform:none}
+  .qty b.pop{animation:pop .3s ease-out}
+  @keyframes pop{50%{transform:scale(1.45);color:var(--go)}}
+  .btn,.cta,.top a.btn2{transition:transform .15s,filter .15s}
+  .btn:not(:disabled):active,.cta:active,.top a.btn2:active{transform:scale(.97)}
+  .btn:not(:disabled):hover,.cta:hover,.top a.btn2:hover{filter:brightness(1.08)}
+}
 </style>
 </head>
 <body>
@@ -155,11 +178,8 @@ input.bad,textarea.bad{border-color:var(--chili)}
   <p class='lead'>Mực rim, mực khô làm thủ công từ làng biển quê nhà. Bạn đặt trước, tụi mình lấy mẻ mới rồi giao tận tay bạn nghen 🧡</p>
   <div class='pills'><span>Miễn phí ship trong Đà Nẵng</span></div>
   <button class='cta' id='cta'>Đặt hàng ngay</button><a class='cta2' href='#menu'>Xem các món</a></div>
-  <div class='collage'>
-<div class='ph p1' role='img' aria-label='Hũ mực rim'><svg viewBox='0 0 300 300'><defs><linearGradient id='a1' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ffe7c2'/><stop offset='1' stop-color='#f2b178'/></linearGradient><linearGradient id='a2' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#fff' stop-opacity='.7'/><stop offset='.45' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-color='#fff' stop-opacity='.3'/></linearGradient><linearGradient id='a3' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#c8472a'/><stop offset='1' stop-color='#7d2413'/></linearGradient></defs><rect width='300' height='300' fill='url(#a1)'/><ellipse cx='150' cy='272' rx='84' ry='11' fill='#000' opacity='.18'/><path d='M100 74H200V86Q214 98 214 124V248Q214 268 194 268H106Q86 268 86 248V124Q86 98 100 86Z' fill='url(#a3)'/><g fill='none' stroke='#f4b47a' stroke-width='9'><ellipse cx='128' cy='134' rx='17' ry='11' transform='rotate(-20 128 134)'/><ellipse cx='172' cy='158' rx='19' ry='12' transform='rotate(15 172 158)'/><ellipse cx='130' cy='194' rx='18' ry='11' transform='rotate(10 130 194)'/><ellipse cx='174' cy='226' rx='17' ry='10' transform='rotate(-15 174 226)'/></g><g fill='#ff8a4c'><circle cx='150' cy='118' r='4'/><circle cx='112' cy='170' r='4'/><circle cx='188' cy='196' r='4'/><circle cx='146' cy='244' r='4'/></g><g fill='#fff3d6'><circle cx='140' cy='160' r='2'/><circle cx='160' cy='204' r='2'/><circle cx='118' cy='224' r='2'/><circle cx='190' cy='140' r='2'/></g><path d='M100 74H200V86Q214 98 214 124V248Q214 268 194 268H106Q86 268 86 248V124Q86 98 100 86Z' fill='url(#a2)'/><rect x='90' y='38' width='120' height='36' rx='9' fill='#1f6f78'/><text x='150' y='62' text-anchor='middle' font-family='Be Vietnam Pro,sans-serif' font-weight='700' font-size='16' fill='#fff'>MỰC RIM</text></svg></div>
-<div class='ph p2' role='img' aria-label='Mực khô nướng'><svg viewBox='0 0 300 300'><defs><linearGradient id='b1' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#d7efe9'/><stop offset='1' stop-color='#7db5ae'/></linearGradient><linearGradient id='b2' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#f8d58f'/><stop offset='1' stop-color='#d28a3c'/></linearGradient></defs><rect width='300' height='300' fill='url(#b1)'/><rect x='20' y='196' width='260' height='84' rx='14' fill='#a56a3a'/><rect x='20' y='196' width='260' height='14' rx='7' fill='#c68850'/><path d='M150 28Q214 70 200 150Q196 190 150 196Q104 190 100 150Q86 70 150 28Z' fill='url(#b2)' stroke='#9a5e25' stroke-width='3'/><path d='M150 44V190M128 70Q132 130 126 180M172 70Q168 130 174 180' stroke='#b9722c' stroke-width='3' fill='none' opacity='.55'/><path d='M112 196Q104 232 118 262M132 198Q128 240 138 268M150 198V272M168 198Q172 240 162 268M188 198Q196 232 182 262' stroke='#d28a3c' stroke-width='9' fill='none' stroke-linecap='round'/><ellipse cx='244' cy='238' rx='30' ry='12' fill='#fff'/><ellipse cx='244' cy='235' rx='22' ry='8' fill='#d8402a'/></svg></div>
-<div class='ph p3' role='img' aria-label='Cơm với mực rim'><svg viewBox='0 0 300 300'><defs><linearGradient id='c1' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ffe3d3'/><stop offset='1' stop-color='#f4a38a'/></linearGradient><linearGradient id='c2' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#fff'/><stop offset='1' stop-color='#e2dccf'/></linearGradient></defs><rect width='300' height='300' fill='url(#c1)'/><ellipse cx='150' cy='264' rx='100' ry='11' fill='#000' opacity='.15'/><path d='M50 150H250Q250 250 150 254Q50 250 50 150Z' fill='url(#c2)'/><path d='M56 178H244' stroke='#1f6f78' stroke-width='6'/><path d='M62 150Q70 82 150 74Q230 82 238 150Z' fill='#fffdf7'/><g fill='#b8381f'><ellipse cx='125' cy='112' rx='26' ry='12' transform='rotate(-18 125 112)'/><ellipse cx='172' cy='104' rx='28' ry='12' transform='rotate(14 172 104)'/><ellipse cx='150' cy='132' rx='24' ry='10'/></g><g fill='#5aa83c'><rect x='140' y='88' width='24' height='5' rx='2'/><rect x='108' y='126' width='20' height='5' rx='2' transform='rotate(25 118 128)'/></g><path d='M214 40L168 120M230 46L184 124' stroke='#8a5a2b' stroke-width='5' stroke-linecap='round'/></svg></div>
-</div></div>
+  <figure class='hpic'><div class='hmain'><img src='images/muc-rim-3.jpg' alt='Gắp một miếng mực rim bằng đũa' fetchpriority='high'></div><div class='hjar'><img src='images/ca-det-rim-2.jpg' alt='Cá đét rim của nhà mình'></div></figure>
+</div>
 </header>
 
 <main class="wrap">
@@ -171,14 +191,18 @@ input.bad,textarea.bad{border-color:var(--chili)}
   <div class="panel">
     <div id="sum"><p class="note">Chưa chọn món nào.</p></div>
     <label for="n">Họ tên <span class="req">*</span></label><input id="n" placeholder="Nguyễn Văn A" autocomplete="name"><div class="err" id="en"></div>
-    <label for="p">Số điện thoại <span class="req">*</span></label><input id="p" type="tel" inputmode="numeric" maxlength="10" placeholder="10 số, ví dụ 0905123456" autocomplete="tel"><div class="err" id="ep"></div>
+    <label for="p">Số điện thoại (Zalo) <span class="req">*</span></label><input id="p" type="tel" inputmode="numeric" maxlength="10" placeholder="10 số, ví dụ 0905123456" autocomplete="tel"><div class="err" id="ep"></div>
     <label for="a">Địa chỉ nhận hàng <span class="req">*</span></label><textarea id="a" rows="2" placeholder="Số nhà, đường, phường/xã, tỉnh/thành" autocomplete="street-address"></textarea><div class="err" id="ea"></div>
     <label for="pay">Thanh toán</label>
     <select id="pay"><option>Chuyển khoản</option><option>Tiền mặt</option></select>
     <label for="note">Ghi chú</label><input id="note" placeholder="Ví dụ: ít cay, giao trước Tết…">
-    <div style="height:14px"></div>
-    <p class="note">Miễn phí giao hàng trong Đà Nẵng. Nhận đơn từ 7h đến 22h30.</p>
+    <div style="height:18px"></div>
     <button class="btn" id="send" disabled>Đặt hàng</button>
+    <ul class="calm">
+      <li>Miễn phí giao hàng</li>
+      <li>Nhận hàng trước, chuyển khoản sau</li>
+      <li>Tụi mình nhắn tin xác nhận đơn trước khi giao</li>
+    </ul>
     <p class="msg" id="last" hidden></p>
   </div>
 
@@ -210,7 +234,7 @@ input.bad,textarea.bad{border-color:var(--chili)}
 var IMG_A2 = ["images/muc-kho-a2-1.jpg"];
 var IMG_A4 = ["images/muc-kho-a4-1.jpg"];
 var IMG_MR = ["images/muc-rim-1.jpg", "images/muc-rim-2.jpg", "images/muc-rim-3.jpg"];
-var IMG_CR = ["images/ca-det-rim-1.jpg"];
+var IMG_CR = ["images/ca-det-rim-1.jpg", "images/ca-det-rim-2.jpg"];
 var IMG_CK = ["images/ca-kho-1.jpg"];
 var IMG_A3 = ["images/muc-kho-a3-1.jpg", "images/muc-kho-a3-2.jpg"];
 // ==== CHỈNH Ở ĐÂY ====
@@ -221,8 +245,8 @@ var FB_PAGE = "61595248601578";
 // soon: món chưa có hàng → hiện dòng chữ này, khóa nút đặt. Có hàng thì xóa soon đi.
 // cat: "muc" hoặc "ca" → món hiện ở nút Mực hay nút Cá (nút Tất cả hiện mọi món). Thêm loại cá khô mới thì để cat:"ca".
 var PRODUCTS = [
-  {id:"mr", cat:"muc", name:"Mực rim", unit:"hủ", price:65000, old:70000, desc:"Mực rim mặn ngọt, cay nhẹ, đậm đà. Ăn với cơm nóng hoặc nhắm cùng bạn bè.", art:"jar", imgs:IMG_MR},
-  {id:"cr", cat:"ca", name:"Cá đét rim", unit:"hủ", price:55000, old:60000, desc:"Cá đét rim mặn ngọt, đậm đà. Ăn với cơm nóng rất hao cơm.", art:"jar", imgs:IMG_CR},
+  {id:"mr", cat:"muc", name:"Mực rim", unit:"hũ", price:65000, desc:"Mực rim mặn ngọt, cay nhẹ, đậm đà. Ăn với cơm nóng hoặc nhắm cùng bạn bè.", art:"jar", imgs:IMG_MR},
+  {id:"cr", cat:"ca", name:"Cá đét rim", unit:"hũ", price:55000, desc:"Cá đét rim mặn ngọt, đậm đà. Ăn với cơm nóng rất hao cơm.", art:"jar", imgs:IMG_CR},
   {id:"mk2", cat:"muc", name:"Mực khô loại A2", unit:"bịch", price:null, soon:"Có hàng tháng 1", desc:"Con to nhất, thịt dày, ngọt tự nhiên. Nướng xé nhỏ chấm tương ớt.", art:"squid", imgs:IMG_A2, note:"25–30 con/kg · 0,5kg/bịch"},
   {id:"mk3", cat:"muc", name:"Mực khô loại A3", unit:"bịch", price:null, soon:"Có hàng tháng 1", desc:"Cỡ vừa, thịt chắc, giá dễ chịu cho bữa nhậu và biếu người thân.", art:"squid", imgs:IMG_A3, note:"40–45 con/kg · 0,5kg/bịch"},
   {id:"mk4", cat:"muc", name:"Mực khô loại A4", unit:"bịch", price:null, soon:"Có hàng tháng 1", desc:"Con nhỏ gọn, vị đậm, hợp ăn vặt và nấu món.", art:"squid", imgs:IMG_A4, note:"60–70 con/kg · 0,5kg/bịch"},
@@ -245,11 +269,20 @@ function render(){
     var qty = p.soon ? '<div class="soon">'+p.soon+'</div>' : '<div class="qty"><button data-id="'+p.id+'" data-d="-1" aria-label="Giảm">−</button><b id="q-'+p.id+'">'+(cart[p.id]||0)+'</b><button data-id="'+p.id+'" data-d="1" aria-label="Thêm">+</button></div>';
     return '<div class="card">'+(p.imgs?'<button class="pic photo" data-gal="'+p.id+'" aria-label="Xem thêm ảnh"><img src="'+p.imgs[0]+'" alt="'+p.name+'"><span class="cnt">Bấm xem chi tiết'+(p.note?' · '+p.note:'')+'</span></button>':'<div class="pic">'+art[p.art]+'</div>')+'<div class="body"><h3>'+p.name+'</h3><p>'+p.desc+'</p>'+pr+qty+'</div></div>';
   }).join("");
+  reveal();
+}
+// Thẻ món trồi lên khi lướt tới. Máy không hỗ trợ hoặc khách tắt chuyển động thì hiện luôn.
+var io = ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) ?
+  new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); }, {rootMargin:"0px 0px -8% 0px"}) : null;
+function reveal(){
+  if(!io) return;
+  document.querySelectorAll("#list .card").forEach(function(c, i){ c.classList.add("rv"); c.style.transitionDelay = (i % 2) * 90 + "ms"; io.observe(c); });
 }
 document.getElementById("list").addEventListener("click",function(e){
   var b = e.target.closest("button"); if(!b) return; if(b.dataset.gal){ openGal(b.dataset.gal); return; }
   var id = b.dataset.id, v = Math.max(0,(cart[id]||0)+Number(b.dataset.d));
-  cart[id] = v; document.getElementById("q-"+id).textContent = v; summary();
+  cart[id] = v; var qb = document.getElementById("q-"+id); qb.textContent = v;
+  qb.classList.remove("pop"); void qb.offsetWidth; qb.classList.add("pop"); summary();
 });
 
 document.getElementById("tabs").addEventListener("click",function(e){
@@ -271,7 +304,7 @@ function summary(){
   if(!any){ s.innerHTML = '<p class="note">Chưa chọn món nào.</p>'; }
   else {
     s.innerHTML = rows + '<div class="row"><span>Tạm tính</span><span>'+fmt(total)+'</span></div><div class="row"><span>Phí giao hàng</span><span>'+(shipFee()===null?'báo khi xác nhận':shipFee()===0?'Miễn phí':fmt(shipFee()))+'</span></div><div class="row total"><span>Tổng cộng</span><span>'+fmt(total+(shipFee()||0))+'</span></div>' +
-      '<p class="note">'+(quote?'Các món “báo giá” sẽ được cửa hàng báo giá khi xác nhận đơn. ':'')+'Cửa hàng sẽ gọi xác nhận lại đơn và phí giao hàng.</p>';
+      '<p class="note">'+(quote?'Các món “báo giá” sẽ được cửa hàng báo giá khi xác nhận đơn. ':'')+'Tụi mình sẽ nhắn tin xác nhận lại đơn và phí giao hàng.</p>';
   }
   document.getElementById("send").disabled = !any;
 }
@@ -396,13 +429,13 @@ var FAQ = [
    return 'Dạ mực rim nhà mình ' + g('mr') + ', cá đét rim ' + g('cr') + ' á. Tụi mình lấy mẻ mới theo đơn nên vị vẫn đậm đà, thơm ngon nhenn.'; }},
  {k:['ship','giao hang','van chuyen','phi giao','mien phi','freeship','phi van'], a:'Nhà mình miễn phí ship cho mọi đơn giao trong Đà Nẵng. Nếu bạn ở ngoài Đà Nẵng, hãy nhắn fanpage ' + FBL + ' hoặc gửi email ' + MAIL + ' để mình tư vấn cách giao nhé.'},
  {w:2, k:['tinh khac',' tinh ','di xa','ha noi','sai gon','hcm','gui di'], a:'Hiện nhà mình giao miễn phí trong Đà Nẵng. Nếu bạn ở tỉnh khác, hãy nhắn fanpage ' + FBL + ' hoặc gửi email ' + MAIL + ' để mình tư vấn cách giao nhé.'},
- {k:['dat hang','cach dat','dat nhu the nao','order','muon mua','mua nhu the nao','dat mon'], a:'Cách đặt rất đơn giản:<br>1. Chọn món bằng nút + ở phần “Chọn món”.<br>2. Điền họ tên, số điện thoại, địa chỉ ở phần “Đơn của bạn”.<br>3. Bấm “Đặt hàng” một lần. Màn hình sẽ hiện mã đơn, bạn chụp màn hình gửi fanpage qua Messenger. Hải Vị sẽ gọi xác nhận đơn.'},
+ {k:['dat hang','cach dat','dat nhu the nao','order','muon mua','mua nhu the nao','dat mon'], a:'Cách đặt rất đơn giản:<br>1. Chọn món bằng nút + ở phần “Chọn món”.<br>2. Điền họ tên, số điện thoại, địa chỉ ở phần “Đơn của bạn”.<br>3. Bấm “Đặt hàng” một lần. Màn hình sẽ hiện mã đơn, bạn chụp màn hình gửi fanpage qua Messenger. Tụi mình sẽ nhắn tin xác nhận đơn.'},
  {k:['thanh toan','chuyen khoan','cod','tra tien','tien mat','ck '], a:'Bạn có thể chọn chuyển khoản hoặc trả tiền mặt khi nhận hàng, chọn ngay trong phần “Đơn của bạn”.'},
  {k:['o dau','dia chi','dia diem','cua hang','tam xuan','tam tien','da nang','tiem o'], a:'Tiệm ở Tam Xuân (Tam Tiến cũ), Đà Nẵng.'},
  {k:['lien he','email','mail','so dien thoai','sdt','zalo','facebook','fanpage','hotline'], a:'Bạn liên hệ cửa hàng qua fanpage ' + FBL + ' hoặc email ' + MAIL},
  {k:['may gio','gio lam','mo cua','dong cua','nhan don','gio nhan','7h','22h30'], a:'Nhà mình nhận đơn từ 7h đến 22h30.'},
  {k:['bao quan','han dung','bao lau','tu lanh','date','de duoc','het han'], a:'Bạn để lạnh trong tủ lạnh, khi nào ăn thì lấy ra nhé. Hạn dùng cụ thể cửa hàng sẽ báo khi xác nhận đơn.'},
- {k:['dat truoc','may ngay','khi nao nhan','khi nao giao','nhan hang','bao lau nhan','thoi gian giao','giao khi nao'], a:'Dạ tụi mình lấy mẻ mới theo đơn nên vị vẫn đậm đà, thơm ngon á. Ngày giao cụ thể tụi mình báo khi gọi xác nhận đơn nhenn.'}
+ {k:['dat truoc','may ngay','khi nao nhan','khi nao giao','nhan hang','bao lau nhan','thoi gian giao','giao khi nao'], a:'Dạ tụi mình lấy mẻ mới theo đơn nên vị vẫn đậm đà, thơm ngon á. Ngày giao cụ thể tụi mình báo khi nhắn tin xác nhận đơn nhenn.'}
 ];
 function norm(s){ return ' ' + s.toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim() + ' '; }
 function reply(q){
