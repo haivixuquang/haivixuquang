@@ -185,7 +185,7 @@ input.bad,textarea.bad{border-color:var(--chili)}
 <main class="wrap">
   <div class="mhead"><h2 id="menu">Chọn món</h2><div class="tabs" id="tabs" role="tablist"><button data-cat="all" class="on" role="tab" aria-selected="true">Tất cả</button><button data-cat="muc" role="tab" aria-selected="false">Mực</button><button data-cat="ca" role="tab" aria-selected="false">Cá</button></div></div>
   <p class="sub">Đặt trước để nhà mình lấy hàng mới, tươi ngon cho bạn. Bấm + để thêm vào đơn.</p>
-  <div class="grid" id="list"></div>
+  <div class="grid" id="list"><p class="note">Đang tải món…</p></div>
 
   <h2 id="order">Đơn của bạn</h2>
   <div class="panel">
@@ -241,6 +241,8 @@ var IMG_MC = ["images/muc-can-1.jpg", "images/muc-can-2.jpg"];
 var IMG_MXD = ["images/muc-xe-nuoc-dua-1.jpg", "images/muc-xe-nuoc-dua-2.jpg", "images/muc-xe-nuoc-dua-3.jpg"];
 var IMG_MHS = ["images/muc-hap-chanh-sa-1.jpg", "images/muc-hap-chanh-sa-2.jpg"];
 // ==== CHỈNH Ở ĐÂY ====
+// Từ 12/2026 món được sửa ở trang quản lý (file Google Sheet "Menu Hải Vị Xứ Quảng").
+// PRODUCTS dưới đây chỉ là menu dự phòng khi không đọc được Sheet.
 // Mã trang Facebook để mở Messenger khi gửi đơn.
 var FB_PAGE = "61595248601578";
 // price: số tiền (đồng). Để null nếu chưa chốt giá → hiện "Liên hệ báo giá".
@@ -260,6 +262,56 @@ var PRODUCTS = [
   {id:"mk4", cat:"muc", name:"Mực khô loại A4", unit:"bịch", price:null, soon:"Có hàng tháng 1", desc:"Con nhỏ gọn, vị đậm, hợp ăn vặt và nấu món.", art:"squid", imgs:IMG_A4, note:"60–70 con/kg · 0,5kg/bịch"}
 ];
 // =====================
+
+// ==== Menu từ Google Sheet ====
+// Chủ tiệm sửa món ở trang quản lý → file "Menu Hải Vị Xứ Quảng" (tab Menu) → web đọc bản CSV "Xuất bản lên web".
+// Không đọc được trong 3 giây (mạng chậm, Google lỗi) thì dùng menu đọc được lần trước trên máy khách, không có nữa thì dùng PRODUCTS ở trên.
+var MENU_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRgZN3knquyXGpjvGg0tP3MLjIjQ-kj8K28hPaVWc545GqhNn1I5AMh8t55HdgcFGFcDEUA2NpUnGDT/pub?gid=0&single=true&output=csv";
+var MENU_KEY = "hv_menu";
+function parseCSV(t){
+  var rows = [], row = [], f = "", q = false;
+  for(var i = 0; i < t.length; i++){
+    var c = t.charAt(i);
+    if(q){ if(c === '"'){ if(t.charAt(i+1) === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+    else if(c === '"') q = true;
+    else if(c === ","){ row.push(f); f = ""; }
+    else if(c === "\n"){ row.push(f); rows.push(row); row = []; f = ""; }
+    else if(c !== "\r") f += c;
+  }
+  if(f || row.length){ row.push(f); rows.push(row); }
+  return rows;
+}
+function money(v){ var n = Number(String(v || "").replace(/[^\d]/g, "")); return n > 0 ? n : null; }
+function fromCSV(t){
+  var r = parseCSV(t), h = r.shift() || [];
+  if(h.indexOf("ID") < 0 || h.indexOf("Tên món") < 0) return null;
+  function c(row, name){ var i = h.indexOf(name); return i < 0 ? "" : String(row[i] || "").trim(); }
+  return r.filter(function(x){ return c(x, "ID") && c(x, "Tên món") && !/^(true|đúng|x|1|có)$/i.test(c(x, "Ẩn")); })
+    .sort(function(a, b){ return (Number(c(a, "Thứ tự")) || 0) - (Number(c(b, "Thứ tự")) || 0); })
+    .map(function(x){
+      var p = {id:c(x, "ID"), cat:c(x, "Loại") === "Cá" ? "ca" : "muc", name:c(x, "Tên món"), unit:c(x, "Đơn vị") || "hũ", price:money(c(x, "Giá")), desc:c(x, "Mô tả"), art:"jar"};
+      var imgs = c(x, "Ảnh").split("\n").map(function(u){ return u.trim(); }).filter(String);
+      if(imgs.length) p.imgs = imgs;
+      if(c(x, "Khối lượng")) p.size = c(x, "Khối lượng");
+      if(money(c(x, "Giá cũ"))) p.old = money(c(x, "Giá cũ"));
+      if(c(x, "Sắp có hàng")) p.soon = c(x, "Sắp có hàng");
+      if(c(x, "Ghi chú ảnh")) p.note = c(x, "Ghi chú ảnh");
+      return p;
+    });
+}
+function loadMenu(){
+  var shown = false, cached = null;
+  try{ cached = JSON.parse(localStorage.getItem(MENU_KEY)); }catch(e){}
+  function show(list){ if(list && list.length) PRODUCTS = list; shown = true; render(); summary(); }
+  var timer = setTimeout(function(){ show(cached); }, 3000);
+  fetch(MENU_CSV, {cache:"no-store"}).then(function(res){ return res.ok ? res.text() : Promise.reject(res.status); }).then(function(t){
+    var list = fromCSV(t);
+    if(list && list.length){ try{ localStorage.setItem(MENU_KEY, JSON.stringify(list)); }catch(e){} }
+    clearTimeout(timer);
+    if(!shown) show(list && list.length ? list : cached);
+    else if(list && list.length){ PRODUCTS = list; render(); summary(); }
+  }).catch(function(){ clearTimeout(timer); if(!shown) show(cached); });
+}
 
 var art = {
 jar:'<svg viewBox="0 0 150 130"><rect x="40" y="14" width="70" height="16" rx="4" fill="#c4452d"/><rect x="34" y="30" width="82" height="86" rx="14" fill="#fff3dc" stroke="#7a6652" stroke-width="2"/><path d="M52 90 Q60 50 85 56 Q108 60 98 94 Q78 104 52 90Z" fill="#c4452d" opacity=".85"/><circle cx="82" cy="68" r="3" fill="#fff3dc"/><rect x="48" y="38" width="54" height="12" rx="3" fill="#1f6f78"/></svg>',
@@ -469,7 +521,7 @@ document.getElementById('cx').addEventListener('click', closeChat);
 document.getElementById('cc').addEventListener('click', function(e){ var b = e.target.closest('button'); if(b) ask(b.textContent); });
 document.getElementById('cs').addEventListener('click', function(){ var i = document.getElementById('ci'); ask(i.value); i.value = ''; });
 document.getElementById('ci').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ ask(this.value); this.value = ''; } });
-render(); summary();
+loadMenu();
 </script>
 </body>
 </html>
