@@ -628,7 +628,8 @@ document.getElementById("xnok").addEventListener("click", function(){
   var code = newCode(), t = orderText(code);
   // Mã QR chuyển khoản: chỉ hiện khi khách chọn chuyển khoản và có ảnh images/qr-chuyen-khoan.png
   document.getElementById("okqr").hidden = val("pay") !== "Chuyển khoản" || !qrCo;
-  document.getElementById("okqrtien").textContent = fmt(tong()); document.getElementById("okqrnd").textContent = code + " " + val("p");
+  document.getElementById("okqrtien").textContent = fmt(tong()); // Nội dung chuyển khoản: tên không dấu + SĐT (app ngân hàng hay bỏ dấu tiếng Việt)
+  document.getElementById("okqrnd").textContent = (val("n").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toUpperCase() + " " + val("p")).replace(/\s+/g, " ");
   sendToSheet(code); showOk(code, t); remember(code, t);
   // Xóa giỏ sau khi gửi: nút "Đặt hàng" tự khóa lại, khách không gửi trùng được.
   if(giam()){ sdtDaNhan = true; sdtDaHoi = document.getElementById("p").value; }
