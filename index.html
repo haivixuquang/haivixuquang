@@ -114,7 +114,7 @@ html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
 .top a.l{color:var(--mute);text-decoration:none;font-weight:500}
 .top a.l:hover{color:var(--sea)}
 .top a.btn2{background:var(--go);color:var(--on);text-decoration:none;font-weight:700;border-radius:40px;padding:11px 22px}
-@media(max-width:560px){.top a.l{display:none}}
+@media(max-width:560px){.top a.l{display:none}.top-in{gap:12px}.top a.btn2{padding:10px 16px}}
 #cb{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:8px;background:var(--sea);color:var(--on);border:0;border-radius:40px;padding:8px 18px 8px 8px;font:700 15px "Be Vietnam Pro",sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 #cb[hidden]{display:none}
 .av{width:34px;height:34px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.8)}
@@ -168,15 +168,87 @@ input.bad,textarea.bad{border-color:var(--chili)}
   .btn:not(:disabled):active,.cta:active,.top a.btn2:active{transform:scale(.97)}
   .btn:not(:disabled):hover,.cta:hover,.top a.btn2:hover{filter:brightness(1.08)}
 }
+/* Giỏ hàng: nút giỏ trên đầu trang, nút "Thêm vào giỏ" trên thẻ món, ngăn giỏ trượt ra */
+.cartbtn{position:relative;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--sea);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.cartbtn svg{width:24px;height:24px}
+.cartbtn i{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--chili);color:#fff;font:700 12px/22px "Be Vietnam Pro",sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.cartbtn i[hidden]{display:none}
+.addc{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--card);color:var(--chili);border:1.5px solid var(--chili);border-radius:12px;padding:10px;font:700 16px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.addc svg{width:20px;height:20px}
+.addc:hover{background:#fbeae4}
+.ctl{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-height:44px}
+.inc{color:var(--go);font-weight:700;font-size:13px}
+#toast{position:fixed;left:50%;top:calc(78px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:58;background:var(--ink);color:#fff;border-radius:14px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 28px)}
+#toast[hidden]{display:none}
+#toast button{background:var(--chili);color:#fff;border:0;border-radius:10px;padding:8px 12px;font:700 14px "Be Vietnam Pro",sans-serif;cursor:pointer;white-space:nowrap}
+#cartp{position:fixed;inset:0;z-index:55;background:rgba(10,8,6,.5);display:flex;justify-content:flex-end}
+#cartp[hidden]{display:none}
+.cartd{background:var(--bg);width:min(420px,100%);height:100%;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.25);padding-top:env(safe-area-inset-top,0px)}
+.cdh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.cdh h3{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:24px;color:var(--ink)}
+.cdh button{background:var(--sea2);color:var(--sea);border:0;width:38px;height:38px;border-radius:50%;font-size:22px;cursor:pointer;line-height:1}
+.cdl{flex:1;overflow-y:auto;padding:14px 16px}
+.ci{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px}
+.ci img,.ci .noimg{width:76px;height:76px;border-radius:10px;object-fit:cover;flex:none;background:var(--sea2)}
+.ci .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ci .t b{font-size:16px;line-height:1.3}
+.ci .t small{color:var(--mute)}
+.ci .r{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.ci .r strong{color:var(--chili)}
+.ci .qty button{width:32px;height:32px;font-size:18px}
+.ci .del{background:none;border:0;color:var(--mute);text-decoration:underline;font:13px "Be Vietnam Pro",sans-serif;cursor:pointer;padding:0;align-self:flex-start}
+.cdf{border-top:1px solid var(--line);padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));background:var(--card)}
+.cdf .btn{margin-top:10px}
+.cdf .ghost{margin:8px 0 0}
+.cempty{text-align:center;padding:50px 10px;color:var(--mute)}
+.cempty svg{width:64px;height:64px;color:var(--line);margin-bottom:8px}
+.editc{background:none;border:0;color:var(--sea);font:700 14px "Be Vietnam Pro",sans-serif;text-decoration:underline;cursor:pointer;padding:6px 0}
+@media (prefers-reduced-motion:no-preference){
+  .cartd{animation:slin .25s ease-out}
+  @keyframes slin{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
+  .cartbtn.bump{animation:bump .45s ease-out}
+  @keyframes bump{30%{transform:scale(1.25) rotate(-8deg)}60%{transform:scale(.95)}}
+  #toast{animation:tin .25s ease-out}
+  @keyframes tin{from{opacity:0;transform:translate(-50%,-10px)}}
+}
+/* Quà follow fanpage 5.000đ: nút Follow ngay trong giỏ và trong đơn */
+.pills a{background:#fbeae4;color:var(--chili);border:1px solid #f0c9bd;border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700;text-decoration:none}
+.fbox{display:flex;align-items:center;gap:12px;background:#fff4ec;border:1.5px dashed var(--chili);border-radius:14px;padding:10px 12px;margin:10px 0}
+.fbox .ft{flex:1;min-width:0;line-height:1.35}
+.fbox .ft b{display:block;color:var(--chili);font-size:15px}
+.fbox .ft small{color:var(--mute);font-size:12.5px}
+.fbtn.ok{background:var(--go)}
+.fbox .ft small a{color:var(--sea);font-weight:700}
+.fbtn{flex:none;background:#1877f2;color:#fff;border:0;border-radius:10px;padding:10px 14px;font:700 14px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.fbox.on{background:var(--go2);border-color:var(--go)}
+.fbox.on .ft b{color:var(--go)}
+.ftick{flex:none;color:var(--go);font-weight:700}
+.row.gift{color:var(--go);font-weight:700}
+/* Kiểm tra lại đơn trước khi gửi + mã QR chuyển khoản */
+#xn{position:fixed;inset:0;z-index:60;background:rgba(10,8,6,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+#xn[hidden]{display:none}
+.xnc{background:var(--card);border-radius:20px;max-width:460px;width:100%;max-height:92dvh;overflow-y:auto;padding:22px 18px 18px}
+.xnc h3{font-family:"Playfair Display",Georgia,serif;font-size:26px;margin:0 0 4px;color:var(--sea)}
+.xnc>p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.xnb{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+.xnb h4{margin:0 0 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--chili)}
+.xnb dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.xnb dt{color:var(--mute)}
+.xnb dd{margin:0;font-weight:500;word-break:break-word}
+.xnc .ghost{margin:8px 0 0}
+.qrbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;text-align:center}
+.qrbox img{width:260px;max-width:100%;display:block;margin:6px auto;border-radius:8px}
+.qrbox p{margin:4px 0;font-size:14px;text-align:left}
+.qrbox small{color:var(--mute);font-size:12.5px}
 </style>
 </head>
 <body>
-<nav class='top'><div class='top-in'><a class='brand' href='#' onclick='window.scrollTo({top:0,behavior:"smooth"});return false' aria-label='Hải Vị Xứ Quảng'><svg class='logo' viewBox='0 0 40 40' aria-hidden='true'><path d='M20 5V25H8Z' style='fill:var(--chili)'/><path d='M22 9L33 25H22Z' style='fill:var(--sea)'/><path d='M5 27H35L31 34H9Z' style='fill:var(--sea)'/><path d='M3 37Q8 33 13 37T23 37T33 37T39 36' style='stroke:var(--sea);fill:none;stroke-width:2;stroke-linecap:round'/></svg><span class='wm'><small>Hải Vị</small><b>Xứ Quảng</b></span></a><a class='l' href='#menu'>Các món</a><a class='l' href='#contact'>Liên hệ</a><a class='btn2' href='#order'>Đặt hàng</a></div></nav>
+<nav class='top'><div class='top-in'><a class='brand' href='#' onclick='window.scrollTo({top:0,behavior:"smooth"});return false' aria-label='Hải Vị Xứ Quảng'><svg class='logo' viewBox='0 0 40 40' aria-hidden='true'><path d='M20 5V25H8Z' style='fill:var(--chili)'/><path d='M22 9L33 25H22Z' style='fill:var(--sea)'/><path d='M5 27H35L31 34H9Z' style='fill:var(--sea)'/><path d='M3 37Q8 33 13 37T23 37T33 37T39 36' style='stroke:var(--sea);fill:none;stroke-width:2;stroke-linecap:round'/></svg><span class='wm'><small>Hải Vị</small><b>Xứ Quảng</b></span></a><a class='l' href='#menu'>Các món</a><a class='l' href='#contact'>Liên hệ</a><button class='cartbtn' id='cartbtn' aria-label='Xem giỏ hàng'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='9' cy='20' r='1.4'/><circle cx='18' cy='20' r='1.4'/><path d='M2.5 3.5h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1l1.6-6.6H6.2'/></svg><i id='cartn' hidden></i></button><a class='btn2' href='#order'>Đặt hàng</a></div></nav>
 <header class='hero'><div class='wrap hero-in'><div class='txt'>
   <span class='badge'>Hải Vị Xứ Quảng · Tam Xuân (Tam Tiến cũ), Đà Nẵng</span>
   <h1>Vị biển quê nhà, <em>gửi tới bạn.</em></h1>
   <p class='lead'>Mực rim, mực khô làm thủ công từ làng biển quê nhà. Bạn đặt trước, tụi mình lấy mẻ mới rồi giao tận tay bạn nghen 🧡</p>
-  <div class='pills'><span>Miễn phí ship trong Đà Nẵng</span></div>
+  <div class='pills'><span>Miễn phí ship trong Đà Nẵng</span><a href='#order'>🎁 Follow fanpage giảm 5.000đ</a></div>
   <button class='cta' id='cta'>Đặt hàng ngay</button><a class='cta2' href='#menu'>Xem các món</a></div>
   <figure class='hpic'><div class='hmain'><img src='images/muc-rim-3.jpg' alt='Gắp một miếng mực rim bằng đũa' fetchpriority='high'></div><div class='hjar'><img src='images/ca-det-rim-2.jpg' alt='Cá đét rim của nhà mình'></div></figure>
 </div>
@@ -184,7 +256,7 @@ input.bad,textarea.bad{border-color:var(--chili)}
 
 <main class="wrap">
   <div class="mhead"><h2 id="menu">Chọn món</h2><div class="tabs" id="tabs" role="tablist"><button data-cat="all" class="on" role="tab" aria-selected="true">Tất cả</button><button data-cat="muc" role="tab" aria-selected="false">Mực</button><button data-cat="ca" role="tab" aria-selected="false">Cá</button></div></div>
-  <p class="sub">Đặt trước để nhà mình lấy hàng mới, tươi ngon cho bạn. Bấm + để thêm vào đơn.</p>
+  <p class="sub">Đặt trước để nhà mình lấy hàng mới, tươi ngon cho bạn. Bấm “Thêm vào giỏ” để chọn món, xem lại giỏ ở góc trên.</p>
   <div class="grid" id="list"><p class="note">Đang tải món…</p></div>
 
   <h2 id="order">Đơn của bạn</h2>
@@ -214,6 +286,14 @@ input.bad,textarea.bad{border-color:var(--chili)}
   </div>
 </main>
 
+<div id="xn" hidden role="dialog" aria-modal="true" aria-label="Kiểm tra lại đơn"><div class="xnc">
+<h3>Kiểm tra lại đơn nhé</h3>
+<p>Bạn xem lại món và thông tin nhận hàng. Đúng hết thì bấm <b>Xác nhận đặt hàng</b>, sai chỗ nào bấm <b>Sửa lại</b>.</p>
+<div class="xnb"><h4>Món đã chọn</h4><div id="xnmon"></div></div>
+<div class="xnb"><h4>Người nhận</h4><dl id="xnnguoi"></dl></div>
+<button class="btn" id="xnok">✓ Xác nhận đặt hàng</button>
+<button class="ghost" id="xnsua">Sửa lại</button>
+</div></div>
 <div id="ok" hidden role="dialog" aria-modal="true" aria-label="Đặt hàng thành công"><div class="okc">
 <button id="okx" aria-label="Đóng">×</button>
 <div class="tick">✓</div>
@@ -221,9 +301,16 @@ input.bad,textarea.bad{border-color:var(--chili)}
 <div class="code">Mã đơn <b id="okcode"></b></div>
 <div class="oksum"><small>Đơn của bạn</small><div id="oktxt"></div></div>
 <div class="okstep"><b>Bạn chụp màn hình đơn này</b> rồi gửi cho fanpage Hải Vị Xứ Quảng qua Messenger nhenn. Khi giao hàng tụi mình sẽ liên lạc với bạn dễ dàng hơn nè. 🧡</div>
+<div class="qrbox" id="okqr" hidden><b>Chuyển khoản qua mã QR</b><img src="images/qr-chuyen-khoan.png" alt="Mã QR chuyển khoản Hải Vị Xứ Quảng" id="okqrimg"><p>Số tiền: <b id="okqrtien"></b></p><p>Nội dung chuyển khoản: <b id="okqrnd"></b></p><small>Bạn có thể chuyển sau khi nhận hàng. Bấm giữ vào mã để lưu ảnh.</small></div>
 <a class="btn" id="okmsg" target="_blank" rel="noopener">Gửi đơn qua Messenger</a>
 <div class="oknote" id="oknote"></div>
 <button class="ghost" id="okdone">Xong</button>
+</div></div>
+<div id="toast" hidden role="status"><span id="toastt"></span><button id="toastv">Xem giỏ</button></div>
+<div id="cartp" hidden role="dialog" aria-modal="true" aria-label="Giỏ hàng"><div class="cartd">
+<div class="cdh"><h3 id="cdt">Giỏ hàng</h3><button id="cdx" aria-label="Đóng giỏ hàng">×</button></div>
+<div class="cdl" id="cdl"></div>
+<div class="cdf" id="cdf"></div>
 </div></div>
 <button id="cb" aria-label="Hỏi trợ lý"><span class="av"></span>Hỏi Hải Vị</button>
 <div id="cp" hidden role="dialog" aria-label="Trợ lý Hải Vị"><div class="ch"><span class="av"></span><div><b>Hải Vị</b><small>Trợ lý của tiệm · trả lời ngay</small></div><button id="cx" aria-label="Đóng">×</button></div><div id="cm"></div><div id="cc"></div><div class="cf"><input id="ci" placeholder="Hỏi giá, ship, cách đặt..." autocomplete="off"><button id="cs">Gửi</button></div></div>
@@ -319,13 +406,49 @@ squid:'<svg viewBox="0 0 150 130"><path d="M75 12 Q112 40 100 84 L50 84 Q38 40 7
 fish:'<svg viewBox="0 0 150 130"><path d="M22 65 Q60 20 104 52 L132 34 L126 65 L132 96 L104 78 Q60 110 22 65Z" fill="#e8b46a" stroke="#7a6652" stroke-width="2"/><path d="M62 40 Q74 65 62 90 M80 36 Q92 65 80 94" stroke="#b9722c" stroke-width="2" fill="none" opacity=".6"/><circle cx="42" cy="60" r="4" fill="#7a6652"/></svg>'
 };
 var cart = {}, cat = "all";
+// Giỏ hàng nhớ trên máy khách: tải lại trang hay quay lại hôm sau vẫn còn món đã chọn.
+var CART_KEY = "hv_cart";
+try{ cart = JSON.parse(localStorage.getItem(CART_KEY)) || {}; }catch(e){ cart = {}; }
+function saveCart(){ try{ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }catch(e){} }
+var CART_SVG = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='9' cy='20' r='1.4'/><circle cx='18' cy='20' r='1.4'/><path d='M2.5 3.5h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1l1.6-6.6H6.2'/></svg>";
+function byId(id){ return PRODUCTS.filter(function(x){ return x.id === id; })[0]; }
+function count(){ var n = 0; PRODUCTS.forEach(function(p){ n += cart[p.id]||0; }); return n; }
+function qtyBox(id){ return '<div class="qty"><button data-id="'+id+'" data-d="-1" aria-label="Bớt một">−</button><b id="q-'+id+'">'+(cart[id]||0)+'</b><button data-id="'+id+'" data-d="1" aria-label="Thêm một">+</button></div>'; }
+function ctl(p){ return cart[p.id] ? qtyBox(p.id) + '<span class="inc">✓ Đã có trong giỏ</span>' : '<button class="addc" data-add="'+p.id+'">'+CART_SVG+'Thêm vào giỏ</button>'; }
+function setQty(id, v, b){
+  cart[id] = Math.max(0, v); if(!cart[id]) delete cart[id];
+  var c = document.getElementById("c-"+id), p = byId(id); if(c && p) c.innerHTML = ctl(p);
+  summary(); if(!document.getElementById("cartp").hidden) drawCart();
+  var qb = document.getElementById("q-"+id); if(qb && b){ qb.classList.remove("pop"); void qb.offsetWidth; qb.classList.add("pop"); }
+}
+var toastT;
+function toast(t){
+  var el = document.getElementById("toast"); document.getElementById("toastt").textContent = t; el.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(function(){ el.hidden = true; }, 2600);
+  var cb = document.getElementById("cartbtn"); cb.classList.remove("bump"); void cb.offsetWidth; cb.classList.add("bump");
+}
+function drawCart(){
+  var l = document.getElementById("cdl"), f = document.getElementById("cdf"), n = count(), total = 0, quote = false;
+  document.getElementById("cdt").textContent = "Giỏ hàng" + (n ? " (" + n + ")" : "");
+  if(!n){
+    l.innerHTML = '<div class="cempty">'+CART_SVG+'<p>Giỏ hàng đang trống.</p></div>';
+    f.innerHTML = '<button class="btn alt" id="cdmenu">Xem các món</button>'; return;
+  }
+  l.innerHTML = PRODUCTS.filter(function(p){ return cart[p.id]; }).map(function(p){
+    var q = cart[p.id]; if(p.price) total += p.price*q; else quote = true;
+    return '<div class="ci">'+(p.imgs ? '<img src="'+p.imgs[0]+'" alt="'+p.name+'">' : '<div class="noimg"></div>')+'<div class="t"><b>'+p.name+'</b><small>'+(p.price ? fmt(p.price) : 'Báo giá')+' / '+p.unit+(p.size?' '+p.size:'')+'</small><button class="del" data-del="'+p.id+'">Xoá</button><div class="r">'+qtyBox(p.id)+'<strong>'+(p.price ? fmt(p.price*q) : 'báo giá')+'</strong></div></div></div>';
+  }).join("");
+  f.innerHTML = followBox() + '<div class="row"><span>Tạm tính</span><span>'+fmt(total)+'</span></div><div class="row"><span>Phí giao hàng</span><span>Miễn phí</span></div>' + giftRow() + '<div class="row total"><span>Tổng cộng</span><span>'+fmt(tong())+'</span></div>'+(quote?'<p class="note">Món “báo giá” tụi mình báo khi xác nhận đơn.</p>':'')+'<button class="btn" id="cdgo">Đặt hàng</button><button class="ghost" id="cdmore">Chọn thêm món</button>';
+}
+function openCart(){ drawCart(); document.getElementById("cartp").hidden = false; document.body.style.overflow = "hidden"; document.getElementById("toast").hidden = true; }
+function closeCart(){ document.getElementById("cartp").hidden = true; document.body.style.overflow = ""; }
 var fmt = function(n){return n.toLocaleString("vi-VN")+"đ"};
 
 function render(){
   var l = document.getElementById("list");
   l.innerHTML = PRODUCTS.filter(function(p){ return cat === "all" || p.cat === cat; }).map(function(p){
     var pr = p.soon ? '<div class="price"><small>Gần Tết nhà mình mới có hàng</small></div>' : p.price ? '<div class="price">'+(p.old?'<s>'+fmt(p.old)+'</s>':'')+fmt(p.price)+' <small>/ '+p.unit+(p.size?' '+p.size:'')+'</small></div>' : '<div class="price"><small>Liên hệ báo giá / '+p.unit+'</small></div>';
-    var qty = p.soon ? '<div class="soon">'+p.soon+'</div>' : '<div class="qty"><button data-id="'+p.id+'" data-d="-1" aria-label="Giảm">−</button><b id="q-'+p.id+'">'+(cart[p.id]||0)+'</b><button data-id="'+p.id+'" data-d="1" aria-label="Thêm">+</button></div>';
+    var qty = p.soon ? '<div class="soon">'+p.soon+'</div>' : '<div class="ctl" id="c-'+p.id+'">'+ctl(p)+'</div>';
     return '<div class="card">'+(p.imgs?'<button class="pic photo" data-gal="'+p.id+'" aria-label="Xem thêm ảnh"><img src="'+p.imgs[0]+'" alt="'+p.name+'"><span class="cnt">Bấm xem chi tiết'+(p.note?' · '+p.note:'')+'</span></button>':'<div class="pic">'+art[p.art]+'</div>')+'<div class="body"><h3>'+p.name+'</h3><p>'+p.desc+'</p>'+pr+qty+'</div></div>';
   }).join("");
   reveal();
@@ -339,10 +462,21 @@ function reveal(){
 }
 document.getElementById("list").addEventListener("click",function(e){
   var b = e.target.closest("button"); if(!b) return; if(b.dataset.gal){ openGal(b.dataset.gal); return; }
-  var id = b.dataset.id, v = Math.max(0,(cart[id]||0)+Number(b.dataset.d));
-  cart[id] = v; var qb = document.getElementById("q-"+id); qb.textContent = v;
-  qb.classList.remove("pop"); void qb.offsetWidth; qb.classList.add("pop"); summary();
+  if(b.dataset.add){ setQty(b.dataset.add, 1); toast("Đã thêm " + byId(b.dataset.add).name + " vào giỏ"); return; }
+  if(b.dataset.id) setQty(b.dataset.id, (cart[b.dataset.id]||0) + Number(b.dataset.d), b);
 });
+document.getElementById("cartbtn").addEventListener("click", openCart);
+document.getElementById("toastv").addEventListener("click", openCart);
+document.getElementById("cdx").addEventListener("click", closeCart);
+document.getElementById("cartp").addEventListener("click", function(e){
+  if(e.target === this){ closeCart(); return; }
+  var b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.del) setQty(b.dataset.del, 0);
+  else if(b.dataset.id) setQty(b.dataset.id, (cart[b.dataset.id]||0) + Number(b.dataset.d), b);
+  else if(b.id === "cdgo"){ closeCart(); go("order"); }
+  else if(b.id === "cdmenu" || b.id === "cdmore"){ closeCart(); go("menu"); }
+});
+document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !document.getElementById("cartp").hidden) closeCart(); });
 
 document.getElementById("tabs").addEventListener("click",function(e){
   var b = e.target.closest("button"); if(!b || b.dataset.cat === cat) return;
@@ -353,6 +487,37 @@ document.getElementById("tabs").addEventListener("click",function(e){
 
 function subtotal(){ var t = 0; PRODUCTS.forEach(function(p){ t += (p.price||0)*(cart[p.id]||0); }); return t; }
 function shipFee(){ return 0; }
+// Quà follow fanpage: khách bấm "Follow fanpage" trong giỏ thì trừ 5.000đ. Mỗi số điện thoại chỉ được 1 lần:
+// web hỏi script nhận đơn khi khách nhập đủ SĐT, và script kiểm tra lại lần nữa khi đơn về.
+var QUA_FOLLOW = 5000, FB_URL = "https://www.facebook.com/profile.php?id=61595248601578";
+var daFollow = false, choXacNhan = false, sdtDaNhan = null, sdtDaHoi = "";
+try{ daFollow = localStorage.getItem("hv_follow") === "1"; }catch(e){}
+function giam(){ return daFollow && sdtDaNhan !== true && subtotal() > 0 ? Math.min(QUA_FOLLOW, subtotal()) : 0; }
+function tong(){ return subtotal() + shipFee() - giam(); }
+function giftRow(){ return giam() ? '<div class="row gift"><span>🎁 Quà follow fanpage</span><span>−'+fmt(giam())+'</span></div>' : ''; }
+function followBox(){
+  if(!daFollow && choXacNhan) return '<div class="fbox"><div class="ft"><b>Bạn follow xong chưa?</b><small>Follow xong thì bấm nút bên cạnh để nhận quà 5.000đ nha. <a href="'+FB_URL+'" target="_blank" rel="noopener">Mở lại fanpage</a></small></div><button class="fbtn ok" data-daxong="1">✓ Tôi đã follow</button></div>';
+  if(!daFollow) return '<div class="fbox"><div class="ft"><b>🎁 Follow fanpage – giảm 5.000đ</b><small>Bấm để mở fanpage và follow. Mỗi số điện thoại được 1 lần.</small></div><button class="fbtn" data-follow="1">Follow fanpage</button></div>';
+  if(sdtDaNhan === true) return '<div class="fbox on"><div class="ft"><b>✓ Đã follow fanpage</b><small>Số điện thoại này đã nhận quà ở đơn trước nên lần này không giảm nữa nha. Cảm ơn bạn vẫn ủng hộ 🧡</small></div></div>';
+  return '<div class="fbox on"><div class="ft"><b>✓ Đã follow fanpage</b><small>Đã trừ 5.000đ vào đơn. Cảm ơn bạn 🧡</small></div><span class="ftick">−5.000đ</span></div>';
+}
+function veLai(){ summary(); if(!document.getElementById("cartp").hidden) drawCart(); }
+// Bước 1: bấm "Follow fanpage" chỉ mở fanpage. Bước 2: khách follow xong, quay lại bấm "Tôi đã follow" mới được trừ tiền.
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-follow],[data-daxong]"); if(!b) return;
+  if(b.dataset.follow){ window.open(FB_URL, "_blank", "noopener"); choXacNhan = true; veLai(); return; }
+  daFollow = true; try{ localStorage.setItem("hv_follow", "1"); }catch(err){}
+  veLai(); hoiSdt();
+});
+function hoiSdt(){
+  var p = document.getElementById("p").value;
+  if(!daFollow || p.length !== 10 || p === sdtDaHoi) return;
+  sdtDaHoi = p;
+  fetch(SHEET_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ kiemTraSdt: p }) })
+    .then(function(r){ return r.json(); })
+    .then(function(k){ if(document.getElementById("p").value === p && !k.loi){ sdtDaNhan = !!k.daNhan; veLai(); } })
+    .catch(function(){ sdtDaHoi = ""; });
+}
 function summary(){
   var s = document.getElementById("sum"), rows = "", total = 0, quote = false, any = false;
   PRODUCTS.forEach(function(p){
@@ -362,18 +527,22 @@ function summary(){
   });
   if(!any){ s.innerHTML = '<p class="note">Chưa chọn món nào.</p>'; }
   else {
-    s.innerHTML = rows + '<div class="row"><span>Tạm tính</span><span>'+fmt(total)+'</span></div><div class="row"><span>Phí giao hàng</span><span>'+(shipFee()===null?'báo khi xác nhận':shipFee()===0?'Miễn phí':fmt(shipFee()))+'</span></div><div class="row total"><span>Tổng cộng</span><span>'+fmt(total+(shipFee()||0))+'</span></div>' +
+    s.innerHTML = rows + '<div class="row"><span>Tạm tính</span><span>'+fmt(total)+'</span></div><div class="row"><span>Phí giao hàng</span><span>'+(shipFee()===null?'báo khi xác nhận':shipFee()===0?'Miễn phí':fmt(shipFee()))+'</span></div>' + giftRow() + '<div class="row total"><span>Tổng cộng</span><span>'+fmt(tong())+'</span></div>' + followBox() +
       '<p class="note">'+(quote?'Các món “báo giá” sẽ được cửa hàng báo giá khi xác nhận đơn. ':'')+'Tụi mình sẽ nhắn tin xác nhận lại đơn và phí giao hàng.</p>';
   }
+  if(any) s.insertAdjacentHTML("beforeend", '<button class="editc" id="editc">Sửa giỏ hàng</button>');
   document.getElementById("send").disabled = !any;
+  var n = count(), cn = document.getElementById("cartn"); cn.textContent = n > 99 ? "99+" : n; cn.hidden = !n;
+  saveCart();
 }
+document.getElementById("sum").addEventListener("click", function(e){ if(e.target.id === "editc") openCart(); });
 
 function newCode(){ var c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = "HV"; for(var i=0;i<4;i++) r += c.charAt(Math.floor(Math.random()*c.length)); return r; }
 function orderText(code){
   var t = "ĐƠN HÀNG – HẢI VỊ XỨ QUẢNG\nMã đơn: " + code + "\n", quote = false;
   PRODUCTS.forEach(function(p){ var q = cart[p.id]||0; if(!q) return; if(!p.price) quote = true; t += "- " + p.name + ": " + q + " " + p.unit + (p.price ? " (" + fmt(p.price*q) + ")" : " (báo giá)") + "\n"; });
   var sf = shipFee();
-  t += "Tạm tính: " + fmt(subtotal()) + (quote ? " (chưa gồm món báo giá)" : "") + "\nPhí giao hàng: " + (sf === 0 ? "Miễn phí" : fmt(sf)) + "\nTổng cộng: " + fmt(subtotal() + sf) + (quote ? " + các món báo giá" : "") + "\n";
+  t += "Tạm tính: " + fmt(subtotal()) + (quote ? " (chưa gồm món báo giá)" : "") + "\nPhí giao hàng: " + (sf === 0 ? "Miễn phí" : fmt(sf)) + (giam() ? "\nQuà follow fanpage: −" + fmt(giam()) : "") + "\nTổng cộng: " + fmt(tong()) + (quote ? " + các món báo giá" : "") + "\n";
   t += "Họ tên: " + document.getElementById("n").value.trim() + "\nSĐT: " + document.getElementById("p").value + "\nĐịa chỉ: " + document.getElementById("a").value.trim() + "\nThanh toán: " + document.getElementById("pay").value + "\nGiao hàng: Miễn phí trong Đà Nẵng";
   var nt = document.getElementById("note").value.trim(); if(nt) t += "\nGhi chú: " + nt;
   return t;
@@ -394,7 +563,7 @@ function validate(){
   if(first){ var el = document.getElementById(first); el.scrollIntoView({behavior:"smooth", block:"center"}); el.focus({preventScroll:true}); }
   return !first;
 }
-document.getElementById("p").addEventListener("input", function(){ this.value = this.value.replace(/\D/g, "").slice(0, 10); if(this.classList.contains("bad")) setErr("p", phoneErr(this.value)); });
+document.getElementById("p").addEventListener("input", function(){ this.value = this.value.replace(/\D/g, "").slice(0, 10); if(this.classList.contains("bad")) setErr("p", phoneErr(this.value)); if(sdtDaNhan !== null && this.value !== sdtDaHoi){ sdtDaNhan = null; sdtDaHoi = ""; veLai(); } hoiSdt(); });
 document.getElementById("p").addEventListener("blur", function(){ if(this.value) setErr("p", phoneErr(this.value)); });
 ["n","a"].forEach(function(id){ document.getElementById(id).addEventListener("input", function(){ if(this.value.trim()) setErr(id, ""); }); });
 var SHEET_URL = "https://script.google.com/macros/s/AKfycbwRuU4QFeNgEKykkJv6WrBwnG7qnx9jx1XYePgpFV3UR-vRrV03Z58b0_PR9IngXz5MyQ/exec"; // link Apps Script nhận đơn vào bảng tính
@@ -404,7 +573,7 @@ function sendToSheet(code){
   PRODUCTS.forEach(function(p){ var q = cart[p.id]||0; if(q) items.push(p.name + " × " + q + " " + p.unit + (p.price ? "" : " (báo giá)")); });
   var sf = shipFee();
   var d = { code: code, name: document.getElementById("n").value.trim(), phone: document.getElementById("p").value,
-    addr: document.getElementById("a").value.trim(), items: items.join("\n"), subtotal: subtotal(), ship: sf, total: subtotal() + sf,
+    addr: document.getElementById("a").value.trim(), items: items.join("\n"), subtotal: subtotal(), ship: sf, total: tong(), discount: giam(),
     pay: document.getElementById("pay").value, note: document.getElementById("note").value.trim() };
   try{ fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d), keepalive: true }); }catch(e){}
 }
@@ -432,20 +601,44 @@ function showLast(){
 document.getElementById("okmsg").addEventListener("click", function(){
   try{ navigator.clipboard.writeText(okText); document.getElementById("oknote").textContent = "Đã sao chép đơn. Mở Messenger rồi dán vào tin nhắn gửi Hải Vị nhé."; }catch(e){}
 });
+var qrCo = false;
+(function(){ var i = new Image(); i.onload = function(){ qrCo = true; }; i.src = "images/qr-chuyen-khoan.png"; })();
 function closeOk(){ document.getElementById("ok").hidden = true; document.body.style.overflow = ""; }
-document.getElementById("send").addEventListener("click", function(){
-  if(!validate()) return;
-  this.disabled = true;
+// Bấm "Đặt hàng" thì hiện khung kiểm tra lại; khách bấm "Xác nhận đặt hàng" mới gửi đơn thật.
+function val(id){ return document.getElementById(id).value.trim(); }
+function moXacNhan(){
+  var mon = "";
+  PRODUCTS.forEach(function(p){ var q = cart[p.id]||0; if(!q) return;
+    mon += '<div class="row"><span>'+p.name+' × '+q+' '+p.unit+'</span><span>'+(p.price ? fmt(p.price*q) : 'báo giá')+'</span></div>'; });
+  mon += '<div class="row"><span>Phí giao hàng</span><span>Miễn phí</span></div>' + giftRow() + '<div class="row total"><span>Tổng cộng</span><span>'+fmt(tong())+'</span></div>';
+  document.getElementById("xnmon").innerHTML = mon;
+  var dong = [["Họ tên", val("n")], ["Số điện thoại", val("p")], ["Địa chỉ", val("a")], ["Thanh toán", val("pay")]];
+  if(val("note")) dong.push(["Ghi chú", val("note")]);
+  var dl = document.getElementById("xnnguoi"); dl.innerHTML = "";
+  dong.forEach(function(d){ var t = document.createElement("dt"), v = document.createElement("dd"); t.textContent = d[0]; v.textContent = d[1]; dl.appendChild(t); dl.appendChild(v); });
+  document.getElementById("xn").hidden = false; document.body.style.overflow = "hidden";
+}
+function dongXacNhan(){ document.getElementById("xn").hidden = true; document.body.style.overflow = ""; }
+document.getElementById("send").addEventListener("click", function(){ if(validate()) moXacNhan(); });
+document.getElementById("xnsua").addEventListener("click", function(){ dongXacNhan(); var n = document.getElementById("n"); n.scrollIntoView({behavior:"smooth", block:"center"}); n.focus({preventScroll:true}); });
+document.getElementById("xn").addEventListener("click", function(e){ if(e.target === this) dongXacNhan(); });
+document.getElementById("xnok").addEventListener("click", function(){
+  dongXacNhan();
+  document.getElementById("send").disabled = true;
   var code = newCode(), t = orderText(code);
+  // Mã QR chuyển khoản: chỉ hiện khi khách chọn chuyển khoản và có ảnh images/qr-chuyen-khoan.png
+  document.getElementById("okqr").hidden = val("pay") !== "Chuyển khoản" || !qrCo;
+  document.getElementById("okqrtien").textContent = fmt(tong()); document.getElementById("okqrnd").textContent = code + " " + val("p");
   sendToSheet(code); showOk(code, t); remember(code, t);
   // Xóa giỏ sau khi gửi: nút "Đặt hàng" tự khóa lại, khách không gửi trùng được.
+  if(giam()){ sdtDaNhan = true; sdtDaHoi = document.getElementById("p").value; }
   cart = {}; document.getElementById("note").value = ""; render(); summary(); showLast();
 });
 showLast();
 document.getElementById("okx").addEventListener("click", closeOk);
 document.getElementById("okdone").addEventListener("click", closeOk);
 document.getElementById("ok").addEventListener("click", function(e){ if(e.target === this) closeOk(); });
-document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !document.getElementById("ok").hidden) closeOk(); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !document.getElementById("ok").hidden) closeOk(); if(e.key === "Escape" && !document.getElementById("xn").hidden) dongXacNhan(); });
 function openGal(id){
   var p = PRODUCTS.filter(function(x){return x.id===id})[0]; if(!p||!p.imgs) return;
   document.getElementById("lbt").innerHTML = p.imgs.map(function(s){return '<div><img src="'+s+'" alt="'+p.name+'"></div>'}).join("");
@@ -486,10 +679,11 @@ var FAQ = [
  {w:2, k:['muc rim','ca det','ca rim','rim gion','nuoc dua','muc xe','muc hap','chanh sa','chanh xa','muc can','140','gram',' gam ','khoi luong','nang bao nhieu'], a:menuAns},
  {k:['ship','giao hang','van chuyen','phi giao','mien phi','freeship','phi van'], a:'Nhà mình miễn phí ship cho mọi đơn giao trong Đà Nẵng. Nếu bạn ở ngoài Đà Nẵng, hãy nhắn fanpage ' + FBL + ' hoặc gửi email ' + MAIL + ' để mình tư vấn cách giao nhé.'},
  {w:2, k:['tinh khac',' tinh ','di xa','ha noi','sai gon','hcm','gui di'], a:'Hiện nhà mình giao miễn phí trong Đà Nẵng. Nếu bạn ở tỉnh khác, hãy nhắn fanpage ' + FBL + ' hoặc gửi email ' + MAIL + ' để mình tư vấn cách giao nhé.'},
- {k:['dat hang','cach dat','dat nhu the nao','order','muon mua','mua nhu the nao','dat mon'], a:'Cách đặt rất đơn giản:<br>1. Chọn món bằng nút + ở phần “Chọn món”.<br>2. Điền họ tên, số điện thoại, địa chỉ ở phần “Đơn của bạn”.<br>3. Bấm “Đặt hàng” một lần. Màn hình sẽ hiện mã đơn, bạn chụp màn hình gửi fanpage qua Messenger. Tụi mình sẽ nhắn tin xác nhận đơn.'},
+ {k:['dat hang','cach dat','dat nhu the nao','order','muon mua','mua nhu the nao','dat mon'], a:'Cách đặt rất đơn giản:<br>1. Bấm “Thêm vào giỏ” ở món bạn thích (bấm biểu tượng giỏ trên đầu trang để xem lại).<br>2. Điền họ tên, số điện thoại, địa chỉ ở phần “Đơn của bạn”.<br>3. Bấm “Đặt hàng” một lần. Màn hình sẽ hiện mã đơn, bạn chụp màn hình gửi fanpage qua Messenger. Tụi mình sẽ nhắn tin xác nhận đơn.'},
  {k:['thanh toan','chuyen khoan','cod','tra tien','tien mat','ck '], a:'Bạn có thể chọn chuyển khoản hoặc trả tiền mặt khi nhận hàng, chọn ngay trong phần “Đơn của bạn”.'},
  {k:['o dau','dia chi','dia diem','cua hang','tam xuan','tam tien','da nang','tiem o'], a:'Tiệm ở Tam Xuân (Tam Tiến cũ), Đà Nẵng.'},
  {k:['lien he','email','mail','so dien thoai','sdt','zalo','facebook','fanpage','hotline'], a:'Bạn liên hệ cửa hàng qua fanpage ' + FBL + ' hoặc email ' + MAIL},
+ {w:2, k:['ma qua','voucher','giam gia','khuyen mai','uu dai','follow','theo doi','5000','5.000','5k','ma giam','qua tang'], a:'Bạn bấm nút <b>Follow fanpage</b> trong giỏ hàng là đơn được trừ liền 5.000đ nha 🎁 Mỗi số điện thoại được giảm 1 lần.'},
  {k:['may gio','gio lam','mo cua','dong cua','nhan don','gio nhan','7h','22h30'], a:'Nhà mình nhận đơn từ 7h đến 22h30.'},
  {k:['bao quan','han dung','bao lau','tu lanh','date','de duoc','het han'], a:'Bạn để lạnh trong tủ lạnh, khi nào ăn thì lấy ra nhé. Hạn dùng cụ thể cửa hàng sẽ báo khi xác nhận đơn.'},
  {k:['dat truoc','may ngay','khi nao nhan','khi nao giao','nhan hang','bao lau nhan','thoi gian giao','giao khi nao'], a:'Dạ tụi mình lấy mẻ mới theo đơn nên vị vẫn đậm đà, thơm ngon á. Ngày giao cụ thể tụi mình báo khi nhắn tin xác nhận đơn nhenn.'}
